@@ -1,0 +1,128 @@
+{
+  "applied_gain" : 1,
+  "channels" : 2,
+  "clipped_samples" : 0,
+  "converted_sources" : [
+    {
+      "converted_duration" : 3.7173124999999998,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-01.aiff",
+      "source_duration" : 3.7173240000000001,
+      "start" : 0.75
+    },
+    {
+      "converted_duration" : 10.681531250000001,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-02.aiff",
+      "source_duration" : 10.681542,
+      "start" : 7.75
+    },
+    {
+      "converted_duration" : 9.1152812500000007,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-03.aiff",
+      "source_duration" : 9.1152829999999998,
+      "start" : 19.75
+    },
+    {
+      "converted_duration" : 9.2172499999999999,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-04.aiff",
+      "source_duration" : 9.2172789999999996,
+      "start" : 30.75
+    },
+    {
+      "converted_duration" : 8.5925312500000004,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-05.aiff",
+      "source_duration" : 8.5925619999999991,
+      "start" : 42.75
+    },
+    {
+      "converted_duration" : 9.8684687499999999,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-06.aiff",
+      "source_duration" : 9.8684809999999992,
+      "start" : 54.75
+    },
+    {
+      "converted_duration" : 7.0887500000000001,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-07.aiff",
+      "source_duration" : 7.0887529999999996,
+      "start" : 66.75
+    },
+    {
+      "converted_duration" : 7.3610625000000001,
+      "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/scene-08.aiff",
+      "source_duration" : 7.3610879999999996,
+      "start" : 77.75
+    }
+  ],
+  "duration" : 87,
+  "file" : "\/Users\/ksmkumar\/projectx\/demo-video\/source\/audio\/mix.wav",
+  "narration_windows" : [
+    {
+      "duration" : 3.7173240000000001,
+      "mix_over_music_db" : 20.99320648498416,
+      "mixed_rms" : 0.16771059524171608,
+      "music_only_rms" : 0.014958917813288203,
+      "scene" : 1,
+      "start" : 0.75
+    },
+    {
+      "duration" : 10.681542,
+      "mix_over_music_db" : 17.973183849320964,
+      "mixed_rms" : 0.15113255277570314,
+      "music_only_rms" : 0.019085292732650968,
+      "scene" : 2,
+      "start" : 7.75
+    },
+    {
+      "duration" : 9.1152829999999998,
+      "mix_over_music_db" : 19.400963847469107,
+      "mixed_rms" : 0.15939374318802485,
+      "music_only_rms" : 0.01707745215652957,
+      "scene" : 3,
+      "start" : 19.75
+    },
+    {
+      "duration" : 9.2172789999999996,
+      "mix_over_music_db" : 19.249486746122997,
+      "mixed_rms" : 0.15703672584897541,
+      "music_only_rms" : 0.017120911979529793,
+      "scene" : 4,
+      "start" : 30.75
+    },
+    {
+      "duration" : 8.5925619999999991,
+      "mix_over_music_db" : 18.830216161531204,
+      "mixed_rms" : 0.15084730788754816,
+      "music_only_rms" : 0.017259442199182188,
+      "scene" : 5,
+      "start" : 42.75
+    },
+    {
+      "duration" : 9.8684809999999992,
+      "mix_over_music_db" : 18.67744721628571,
+      "mixed_rms" : 0.15571641935296138,
+      "music_only_rms" : 0.018132682111326716,
+      "scene" : 6,
+      "start" : 54.75
+    },
+    {
+      "duration" : 7.0887529999999996,
+      "mix_over_music_db" : 19.54505583156671,
+      "mixed_rms" : 0.17346011518767129,
+      "music_only_rms" : 0.018278764557129706,
+      "scene" : 7,
+      "start" : 66.75
+    },
+    {
+      "duration" : 7.3610879999999996,
+      "mix_over_music_db" : 19.227899981343409,
+      "mixed_rms" : 0.15275520877936125,
+      "music_only_rms" : 0.016695561475182488,
+      "scene" : 8,
+      "start" : 77.75
+    }
+  ],
+  "pcm_bits" : 16,
+  "peak" : 0.84925109148025513,
+  "raw_peak_before_gain" : 0.84925109148025513,
+  "rms" : 0.13700064210495494,
+  "sample_rate" : 32000
+}

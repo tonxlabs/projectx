@@ -1,0 +1,10 @@
+{
+  "file": "/Users/ksmkumar/projectx/demo-video/source/audio/ambient.wav",
+  "duration": 87.0,
+  "sample_rate": 32000,
+  "channels": 2,
+  "rms": 0.017268245307508555,
+  "peak": 0.084,
+  "description": "Original synthesized warm pads and sparse soft plucks; no samples or vocals.",
+  "mix_note": "Already mastered quietly for narration. Suggested composition volume 1.0; lower further if needed."
+}

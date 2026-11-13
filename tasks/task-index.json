@@ -1,0 +1,2547 @@
+{
+  "schema_version": 1,
+  "scope": "Implementation plan only; task completion requires recorded runtime evidence per cell/capability.",
+  "canonical_source": "tasks/NN-*.md",
+  "counts": {
+    "P0": 110,
+    "P1": 21,
+    "P2": 28
+  },
+  "topological_order": [
+    "FND-001",
+    "FND-002",
+    "FIN-001",
+    "REG-001",
+    "REL-001",
+    "FND-003",
+    "FND-007",
+    "FND-010",
+    "FND-004",
+    "FND-008",
+    "FND-005",
+    "PLT-017",
+    "PLT-001",
+    "FND-006",
+    "PLT-002",
+    "PLT-003",
+    "PLT-004",
+    "FND-009",
+    "FND-011",
+    "PLT-005",
+    "PLT-006",
+    "PLT-007",
+    "PLT-008",
+    "IAM-002",
+    "IAM-003",
+    "IAM-005",
+    "IAM-006",
+    "PLT-010",
+    "FND-012",
+    "IAM-004",
+    "IAM-008",
+    "IAM-011",
+    "REG-003",
+    "REG-004",
+    "REG-006",
+    "PRD-002",
+    "FND-013",
+    "PRD-004",
+    "PRD-005",
+    "PRD-006",
+    "PRD-007",
+    "PRD-008",
+    "PRD-009",
+    "PRD-010",
+    "REG-011",
+    "PRD-001",
+    "PRD-003",
+    "PRD-011",
+    "PRD-012",
+    "IAM-001",
+    "IAM-009",
+    "IAM-010",
+    "FIN-002",
+    "PLT-021",
+    "FIN-003",
+    "FIN-004",
+    "FIN-019",
+    "PRD-015",
+    "PRD-017",
+    "REL-004",
+    "PRD-013",
+    "PLT-012",
+    "REL-006",
+    "WEB-001",
+    "OPS-001",
+    "WEB-002",
+    "WEB-003",
+    "WEB-004",
+    "OPS-010",
+    "WEB-005",
+    "PRD-014",
+    "WEB-006",
+    "REG-005",
+    "OPS-017",
+    "IAM-007",
+    "IAM-012",
+    "WEB-007",
+    "WEB-008",
+    "OPS-002",
+    "OPS-003",
+    "OPS-004",
+    "OPS-008",
+    "OPS-009",
+    "OPS-011",
+    "OPS-012",
+    "OPS-016",
+    "REL-007",
+    "PLT-019",
+    "PLT-022",
+    "REL-008",
+    "IAM-016",
+    "PLT-018",
+    "WEB-009",
+    "PLT-013",
+    "REL-002",
+    "REL-003",
+    "REG-007",
+    "REG-008",
+    "PLT-014",
+    "PLT-023",
+    "REL-005",
+    "REL-009",
+    "PLT-020",
+    "REL-010",
+    "FND-014",
+    "OPS-006",
+    "OPS-007",
+    "OPS-013",
+    "PRD-016",
+    "REG-002",
+    "PLT-011",
+    "FIN-005",
+    "FIN-006",
+    "FIN-020",
+    "PLT-009",
+    "FIN-007",
+    "FIN-008",
+    "FIN-009",
+    "FIN-010",
+    "FIN-011",
+    "FIN-012",
+    "FIN-013",
+    "FIN-014",
+    "FIN-017",
+    "OPS-014",
+    "OPS-015",
+    "PRD-019",
+    "REG-012",
+    "REG-009",
+    "REL-011",
+    "WEB-010",
+    "AGT-001",
+    "AGT-002",
+    "AGT-003",
+    "AGT-004",
+    "AGT-005",
+    "AGT-006",
+    "AGT-007",
+    "AGT-008",
+    "AGT-009",
+    "AGT-010",
+    "AGT-011",
+    "AGT-012",
+    "AGT-013",
+    "AGT-014",
+    "AGT-015",
+    "REL-012",
+    "AGT-016",
+    "FIN-018",
+    "FIN-015",
+    "FIN-016",
+    "IAM-013",
+    "IAM-014",
+    "IAM-015",
+    "PRD-018",
+    "OPS-005",
+    "PLT-015",
+    "PLT-016",
+    "REG-010"
+  ],
+  "tasks": [
+    {
+      "id": "AGT-001",
+      "title": "Define closed agent and tool contracts",
+      "file": "tasks/07-agents-safety.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "S",
+      "dependencies": [
+        "FND-001",
+        "FND-002",
+        "REL-001"
+      ]
+    },
+    {
+      "id": "AGT-002",
+      "title": "Prove one regional model-provider contract",
+      "file": "tasks/07-agents-safety.md",
+      "line": 16,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Platform/privacy",
+      "size": "M",
+      "dependencies": [
+        "AGT-001",
+        "REG-001",
+        "FND-010"
+      ]
+    },
+    {
+      "id": "AGT-003",
+      "title": "Persist runs and versioned steps",
+      "file": "tasks/07-agents-safety.md",
+      "line": 27,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend",
+      "size": "M",
+      "dependencies": [
+        "AGT-001",
+        "FND-004",
+        "FND-007",
+        "FND-008",
+        "PLT-006",
+        "PLT-007",
+        "PLT-008"
+      ]
+    },
+    {
+      "id": "AGT-004",
+      "title": "Reserve bounded model spend atomically",
+      "file": "tasks/07-agents-safety.md",
+      "line": 38,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/finance operations",
+      "size": "M",
+      "dependencies": [
+        "AGT-002",
+        "AGT-003",
+        "PLT-011"
+      ]
+    },
+    {
+      "id": "AGT-005",
+      "title": "Implement the bounded provider adapter",
+      "file": "tasks/07-agents-safety.md",
+      "line": 49,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend",
+      "size": "M",
+      "dependencies": [
+        "AGT-002",
+        "AGT-003",
+        "AGT-004",
+        "FND-011"
+      ]
+    },
+    {
+      "id": "AGT-006",
+      "title": "Enforce per-call tool capabilities",
+      "file": "tasks/07-agents-safety.md",
+      "line": 60,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "AGT-001",
+        "AGT-003",
+        "IAM-004",
+        "IAM-006",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "AGT-007",
+      "title": "Scope retrieval and deletion to current rights",
+      "file": "tasks/07-agents-safety.md",
+      "line": 71,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/privacy",
+      "size": "M",
+      "dependencies": [
+        "AGT-006",
+        "REG-006",
+        "REG-011"
+      ]
+    },
+    {
+      "id": "AGT-008",
+      "title": "Render private agent artifacts safely",
+      "file": "tasks/07-agents-safety.md",
+      "line": 82,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Frontend/backend",
+      "size": "M",
+      "dependencies": [
+        "AGT-003",
+        "AGT-006",
+        "IAM-005"
+      ]
+    },
+    {
+      "id": "AGT-009",
+      "title": "Pilot brief drafting and localization",
+      "file": "tasks/07-agents-safety.md",
+      "line": 93,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Product/frontend/backend",
+      "size": "M",
+      "dependencies": [
+        "AGT-005",
+        "AGT-007",
+        "AGT-008",
+        "PRD-004"
+      ]
+    },
+    {
+      "id": "AGT-010",
+      "title": "Add bounded shortlist and review suggestions",
+      "file": "tasks/07-agents-safety.md",
+      "line": 104,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Product/backend",
+      "size": "M",
+      "dependencies": [
+        "AGT-005",
+        "AGT-007",
+        "AGT-008",
+        "PRD-003",
+        "PRD-011",
+        "PRD-012"
+      ]
+    },
+    {
+      "id": "AGT-011",
+      "title": "Add scoped operations and support drafts",
+      "file": "tasks/07-agents-safety.md",
+      "line": 115,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Product/backend/security",
+      "size": "M",
+      "dependencies": [
+        "AGT-005",
+        "AGT-007",
+        "AGT-008",
+        "IAM-010",
+        "PRD-006"
+      ]
+    },
+    {
+      "id": "AGT-012",
+      "title": "Store exact expiring human approvals",
+      "file": "tasks/07-agents-safety.md",
+      "line": 126,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/frontend/security",
+      "size": "M",
+      "dependencies": [
+        "AGT-006",
+        "AGT-008",
+        "IAM-008",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "AGT-013",
+      "title": "Execute approved commands through Go authority",
+      "file": "tasks/07-agents-safety.md",
+      "line": 137,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "AGT-012",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "AGT-014",
+      "title": "Fence cancellation and recover interrupted runs",
+      "file": "tasks/07-agents-safety.md",
+      "line": 148,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "AGT-003",
+        "AGT-004",
+        "AGT-005",
+        "AGT-006"
+      ]
+    },
+    {
+      "id": "AGT-015",
+      "title": "Build versioned adversarial and quality evaluations",
+      "file": "tasks/07-agents-safety.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Security/product",
+      "size": "M",
+      "dependencies": [
+        "AGT-006",
+        "AGT-007",
+        "AGT-008",
+        "AGT-014"
+      ]
+    },
+    {
+      "id": "AGT-016",
+      "title": "Release a reversible opt-in agent canary",
+      "file": "tasks/07-agents-safety.md",
+      "line": 170,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Platform/product/privacy",
+      "size": "M",
+      "dependencies": [
+        "AGT-002",
+        "AGT-009",
+        "AGT-014",
+        "AGT-015",
+        "REL-010",
+        "REL-012"
+      ]
+    },
+    {
+      "id": "FIN-001",
+      "title": "Approve the launch operating-model matrix",
+      "file": "tasks/03-money-integrations.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": []
+    },
+    {
+      "id": "FIN-002",
+      "title": "Implement exact money and append-only financial events",
+      "file": "tasks/03-money-integrations.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FND-003",
+        "FND-012",
+        "FIN-001"
+      ]
+    },
+    {
+      "id": "FIN-003",
+      "title": "Record fixed-fee obligations and verified direct settlements",
+      "file": "tasks/03-money-integrations.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-002",
+        "FND-013",
+        "PRD-005",
+        "PRD-011",
+        "PLT-021"
+      ]
+    },
+    {
+      "id": "FIN-004",
+      "title": "Record externally issued service invoices and credit notes",
+      "file": "tasks/03-money-integrations.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-001",
+        "FIN-002",
+        "PRD-002"
+      ]
+    },
+    {
+      "id": "FIN-005",
+      "title": "Conform the approved provider adapter",
+      "file": "tasks/03-money-integrations.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-001",
+        "FND-010"
+      ]
+    },
+    {
+      "id": "FIN-006",
+      "title": "Receive signed provider events durably",
+      "file": "tasks/03-money-integrations.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-005",
+        "FND-008",
+        "FND-011"
+      ]
+    },
+    {
+      "id": "FIN-007",
+      "title": "Implement settled funding lots and reservations",
+      "file": "tasks/03-money-integrations.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-002",
+        "FIN-006",
+        "FIN-020",
+        "PLT-009"
+      ]
+    },
+    {
+      "id": "FIN-008",
+      "title": "Version verified beneficiaries",
+      "file": "tasks/03-money-integrations.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-005",
+        "IAM-008",
+        "FIN-007"
+      ]
+    },
+    {
+      "id": "FIN-009",
+      "title": "Approve payout intents with dual control",
+      "file": "tasks/03-money-integrations.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-007",
+        "FIN-008",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "FIN-010",
+      "title": "Execute and reconcile ambiguous payout attempts",
+      "file": "tasks/03-money-integrations.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-009",
+        "FIN-006"
+      ]
+    },
+    {
+      "id": "FIN-011",
+      "title": "Implement refunds and funded/unfunded corrections",
+      "file": "tasks/03-money-integrations.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-010"
+      ]
+    },
+    {
+      "id": "FIN-012",
+      "title": "Reconcile provider and bank evidence",
+      "file": "tasks/03-money-integrations.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-006",
+        "FIN-010",
+        "FIN-011"
+      ]
+    },
+    {
+      "id": "FIN-013",
+      "title": "Implement subscriptions and durable entitlements",
+      "file": "tasks/03-money-integrations.md",
+      "line": 173,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-006",
+        "FIN-004",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "FIN-014",
+      "title": "Connect one read-only commerce provider",
+      "file": "tasks/03-money-integrations.md",
+      "line": 187,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "IAM-008",
+        "FND-008",
+        "FND-011",
+        "PLT-008"
+      ]
+    },
+    {
+      "id": "FIN-015",
+      "title": "Compute deterministic contractual performance obligations",
+      "file": "tasks/03-money-integrations.md",
+      "line": 201,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-018",
+        "FIN-003"
+      ]
+    },
+    {
+      "id": "FIN-016",
+      "title": "Gate explicit advertising writes",
+      "file": "tasks/03-money-integrations.md",
+      "line": 215,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-017",
+        "PRD-012",
+        "IAM-008",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "FIN-017",
+      "title": "Connect one read-only advertising provider",
+      "file": "tasks/03-money-integrations.md",
+      "line": 229,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "IAM-008",
+        "FND-008",
+        "FND-011",
+        "PLT-008"
+      ]
+    },
+    {
+      "id": "FIN-018",
+      "title": "Normalize commerce revisions and return state",
+      "file": "tasks/03-money-integrations.md",
+      "line": 243,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-014"
+      ]
+    },
+    {
+      "id": "FIN-019",
+      "title": "Verify launch service-invoice collection evidence",
+      "file": "tasks/03-money-integrations.md",
+      "line": 257,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-004"
+      ]
+    },
+    {
+      "id": "FIN-020",
+      "title": "Build double-entry books and the private posting function",
+      "file": "tasks/03-money-integrations.md",
+      "line": 271,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Finance/backend",
+      "size": "M",
+      "dependencies": [
+        "FIN-001",
+        "FIN-002",
+        "FIN-003"
+      ]
+    },
+    {
+      "id": "FND-001",
+      "title": "Pin the workspace toolchain and module boundaries",
+      "file": "tasks/00-foundation.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": []
+    },
+    {
+      "id": "FND-002",
+      "title": "Compile a minimal OpenAPI contract end to end",
+      "file": "tasks/00-foundation.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-001"
+      ]
+    },
+    {
+      "id": "FND-003",
+      "title": "Create migration ownership and runtime database roles",
+      "file": "tasks/00-foundation.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-001"
+      ]
+    },
+    {
+      "id": "FND-004",
+      "title": "Implement scoped database units of work",
+      "file": "tasks/00-foundation.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-003"
+      ]
+    },
+    {
+      "id": "FND-005",
+      "title": "Provide a reproducible synthetic local environment",
+      "file": "tasks/00-foundation.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-001",
+        "FND-003"
+      ]
+    },
+    {
+      "id": "FND-006",
+      "title": "Build the protected CI verification pipeline",
+      "file": "tasks/00-foundation.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-001",
+        "FND-002"
+      ]
+    },
+    {
+      "id": "FND-007",
+      "title": "Persist audit events with domain transactions",
+      "file": "tasks/00-foundation.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-003"
+      ]
+    },
+    {
+      "id": "FND-008",
+      "title": "Implement relational outbox and consumer inbox",
+      "file": "tasks/00-foundation.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-003",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "FND-009",
+      "title": "Add safe tracing and request correlation",
+      "file": "tasks/00-foundation.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-002"
+      ]
+    },
+    {
+      "id": "FND-010",
+      "title": "Implement audited server-side feature gates",
+      "file": "tasks/00-foundation.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-003",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "FND-011",
+      "title": "Bound Go HTTP and dependency resources",
+      "file": "tasks/00-foundation.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-002",
+        "FND-009"
+      ]
+    },
+    {
+      "id": "FND-012",
+      "title": "Implement idempotent commands and version preconditions",
+      "file": "tasks/00-foundation.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-002",
+        "FND-004",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "FND-013",
+      "title": "Specify the P0 schema and API contract first",
+      "file": "tasks/00-foundation.md",
+      "line": 173,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-002",
+        "FND-003"
+      ]
+    },
+    {
+      "id": "FND-014",
+      "title": "Run a walking skeleton through CI",
+      "file": "tasks/00-foundation.md",
+      "line": 187,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-004",
+        "FND-005",
+        "FND-006",
+        "WEB-001"
+      ]
+    },
+    {
+      "id": "IAM-001",
+      "title": "Prove managed IdP lifecycle behavior",
+      "file": "tasks/01-identity-access.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "FND-001"
+      ]
+    },
+    {
+      "id": "IAM-002",
+      "title": "Implement browser-bound login and linking",
+      "file": "tasks/01-identity-access.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "FND-004",
+        "FND-005",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "IAM-003",
+      "title": "Create opaque cell-scoped sessions",
+      "file": "tasks/01-identity-access.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-002"
+      ]
+    },
+    {
+      "id": "IAM-004",
+      "title": "Serialize refresh and enforce revocation freshness",
+      "file": "tasks/01-identity-access.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-003"
+      ]
+    },
+    {
+      "id": "IAM-005",
+      "title": "Enforce CORS, Origin and CSRF boundaries",
+      "file": "tasks/01-identity-access.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-003",
+        "FND-002"
+      ]
+    },
+    {
+      "id": "IAM-006",
+      "title": "Implement the role and relationship policy matrix",
+      "file": "tasks/01-identity-access.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "FND-004",
+        "IAM-003"
+      ]
+    },
+    {
+      "id": "IAM-007",
+      "title": "Implement invitations and membership lifecycle",
+      "file": "tasks/01-identity-access.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-005",
+        "IAM-006",
+        "FND-012",
+        "OPS-017"
+      ]
+    },
+    {
+      "id": "IAM-008",
+      "title": "Bind privileged step-up to immutable commands",
+      "file": "tasks/01-identity-access.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-004",
+        "IAM-006",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "IAM-009",
+      "title": "Separate workforce administration authentication",
+      "file": "tasks/01-identity-access.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-001",
+        "IAM-004",
+        "IAM-005",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "IAM-010",
+      "title": "Implement case-scoped support and breakglass",
+      "file": "tasks/01-identity-access.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-008",
+        "IAM-009",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "IAM-011",
+      "title": "Serialize revocation with sensitive mutations",
+      "file": "tasks/01-identity-access.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-006",
+        "IAM-008",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "IAM-012",
+      "title": "Protect owner transfer and account recovery",
+      "file": "tasks/01-identity-access.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-007",
+        "IAM-008"
+      ]
+    },
+    {
+      "id": "IAM-013",
+      "title": "Enforce enterprise SSO connection policy",
+      "file": "tasks/01-identity-access.md",
+      "line": 173,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-004",
+        "IAM-007",
+        "IAM-008",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "IAM-014",
+      "title": "Add narrowly scoped customer automation credentials",
+      "file": "tasks/01-identity-access.md",
+      "line": 187,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-006",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "IAM-015",
+      "title": "Reconcile enterprise directory lifecycle",
+      "file": "tasks/01-identity-access.md",
+      "line": 201,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-013"
+      ]
+    },
+    {
+      "id": "IAM-016",
+      "title": "Build staff commands and a minimal queue screen",
+      "file": "tasks/01-identity-access.md",
+      "line": 215,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/security",
+      "size": "M",
+      "dependencies": [
+        "IAM-009",
+        "IAM-010",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "OPS-001",
+      "title": "Add persistent workspace and role context",
+      "file": "tasks/08-operations-experience.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend",
+      "size": "S",
+      "dependencies": [
+        "IAM-006",
+        "WEB-001"
+      ]
+    },
+    {
+      "id": "OPS-002",
+      "title": "Define actionable inbox response contract",
+      "file": "tasks/08-operations-experience.md",
+      "line": 17,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/product",
+      "size": "S",
+      "dependencies": [
+        "IAM-006",
+        "PRD-006",
+        "FIN-003"
+      ]
+    },
+    {
+      "id": "OPS-003",
+      "title": "Build brand review dashboard slice",
+      "file": "tasks/08-operations-experience.md",
+      "line": 29,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend",
+      "size": "M",
+      "dependencies": [
+        "OPS-001",
+        "OPS-002",
+        "PRD-011"
+      ]
+    },
+    {
+      "id": "OPS-004",
+      "title": "Build creator obligation and next-action slice",
+      "file": "tasks/08-operations-experience.md",
+      "line": 41,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/finance",
+      "size": "M",
+      "dependencies": [
+        "OPS-001",
+        "OPS-002",
+        "FIN-003"
+      ]
+    },
+    {
+      "id": "OPS-005",
+      "title": "Add agency client selection safeguards",
+      "file": "tasks/08-operations-experience.md",
+      "line": 53,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Frontend/backend",
+      "size": "S",
+      "dependencies": [
+        "OPS-001",
+        "PRD-018"
+      ]
+    },
+    {
+      "id": "OPS-006",
+      "title": "Implement initial metric definitions and fixtures",
+      "file": "tasks/08-operations-experience.md",
+      "line": 65,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/product/finance",
+      "size": "S",
+      "dependencies": [
+        "FND-009",
+        "PRD-006",
+        "FIN-003"
+      ]
+    },
+    {
+      "id": "OPS-007",
+      "title": "Add bounded dashboard projections and freshness",
+      "file": "tasks/08-operations-experience.md",
+      "line": 77,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "OPS-006",
+        "FND-008",
+        "PLT-008"
+      ]
+    },
+    {
+      "id": "OPS-008",
+      "title": "Create evidence relationship projection",
+      "file": "tasks/08-operations-experience.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend",
+      "size": "M",
+      "dependencies": [
+        "PRD-005",
+        "PRD-011",
+        "PRD-012",
+        "FIN-003",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "OPS-009",
+      "title": "Add authorized evidence explanation view",
+      "file": "tasks/08-operations-experience.md",
+      "line": 101,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/frontend/security",
+      "size": "M",
+      "dependencies": [
+        "OPS-008",
+        "OPS-001",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "OPS-010",
+      "title": "Add resumable upload status experience",
+      "file": "tasks/08-operations-experience.md",
+      "line": 113,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend",
+      "size": "M",
+      "dependencies": [
+        "OPS-001",
+        "PRD-007",
+        "PRD-010"
+      ]
+    },
+    {
+      "id": "OPS-011",
+      "title": "Persist notification preferences and digest rules",
+      "file": "tasks/08-operations-experience.md",
+      "line": 125,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/product",
+      "size": "S",
+      "dependencies": [
+        "REG-003",
+        "IAM-006",
+        "FND-003"
+      ]
+    },
+    {
+      "id": "OPS-012",
+      "title": "Deliver one authorized reminder category",
+      "file": "tasks/08-operations-experience.md",
+      "line": 137,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend",
+      "size": "M",
+      "dependencies": [
+        "OPS-002",
+        "OPS-011",
+        "OPS-017",
+        "PLT-008",
+        "PLT-021",
+        "PRD-006"
+      ]
+    },
+    {
+      "id": "OPS-013",
+      "title": "Build constrained support case view",
+      "file": "tasks/08-operations-experience.md",
+      "line": 149,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/security",
+      "size": "M",
+      "dependencies": [
+        "OPS-001",
+        "OPS-009",
+        "IAM-010",
+        "PRD-017"
+      ]
+    },
+    {
+      "id": "OPS-014",
+      "title": "Build financial exception detail and approval UI",
+      "file": "tasks/08-operations-experience.md",
+      "line": 161,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Frontend/finance",
+      "size": "M",
+      "dependencies": [
+        "OPS-001",
+        "FIN-009",
+        "FIN-012"
+      ]
+    },
+    {
+      "id": "OPS-015",
+      "title": "Add plan usage and restricted-mode explanation",
+      "file": "tasks/08-operations-experience.md",
+      "line": 173,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Frontend/product",
+      "size": "S",
+      "dependencies": [
+        "OPS-001",
+        "FIN-013"
+      ]
+    },
+    {
+      "id": "OPS-016",
+      "title": "Verify localized accessible operational journeys",
+      "file": "tasks/08-operations-experience.md",
+      "line": 185,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/QA",
+      "size": "M",
+      "dependencies": [
+        "OPS-003",
+        "OPS-004",
+        "OPS-009",
+        "OPS-010",
+        "OPS-012"
+      ]
+    },
+    {
+      "id": "OPS-017",
+      "title": "Add the email adapter and four transactional templates",
+      "file": "tasks/08-operations-experience.md",
+      "line": 197,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "FND-008",
+        "FND-010"
+      ]
+    },
+    {
+      "id": "PLT-001",
+      "title": "Define IaC state and effective-permission contracts",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer and security reviewer",
+      "size": "S",
+      "dependencies": [
+        "FND-001",
+        "REG-001",
+        "PLT-017"
+      ]
+    },
+    {
+      "id": "PLT-002",
+      "title": "Bootstrap one nonproduction state backend and federated apply identity",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 16,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-001",
+        "FND-006"
+      ]
+    },
+    {
+      "id": "PLT-003",
+      "title": "Instantiate private network boundaries for one cell",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 27,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-002",
+        "PLT-017"
+      ]
+    },
+    {
+      "id": "PLT-004",
+      "title": "Wire durable-data protection settings",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 38,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer and data owner",
+      "size": "M",
+      "dependencies": [
+        "PLT-003",
+        "FND-003"
+      ]
+    },
+    {
+      "id": "PLT-005",
+      "title": "Deploy one API and isolated worker smoke image",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 49,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-004",
+        "FND-006",
+        "FND-011"
+      ]
+    },
+    {
+      "id": "PLT-006",
+      "title": "Provision work queues with bounded redrive policies",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 60,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer",
+      "size": "S",
+      "dependencies": [
+        "PLT-005"
+      ]
+    },
+    {
+      "id": "PLT-007",
+      "title": "Implement the transactional outbox dispatcher",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 71,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Go backend engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-006",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "PLT-008",
+      "title": "Implement the consumer inbox transaction wrapper",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 82,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Go backend engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-007",
+        "FND-004",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "PLT-009",
+      "title": "Exercise external-effect ambiguity with a fake provider",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 93,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Backend engineer and finance reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-008",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "PLT-010",
+      "title": "Implement limiter outage and overload policies",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 104,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-005",
+        "IAM-005",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "PLT-011",
+      "title": "Add durable job admission and tenant fairness",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 115,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Backend/platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-008",
+        "PLT-010",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "PLT-012",
+      "title": "Establish reproducible capacity and unit-cost baseline",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 126,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Performance/platform engineer",
+      "size": "M",
+      "dependencies": [
+        "PLT-010",
+        "FND-009"
+      ]
+    },
+    {
+      "id": "PLT-013",
+      "title": "Prove cache isolation and bounded fallback",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 137,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend engineer and security reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-010",
+        "PLT-012",
+        "IAM-011",
+        "PRD-003"
+      ]
+    },
+    {
+      "id": "PLT-014",
+      "title": "Test durable replay after lost queue state",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 148,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform/backend engineer and finance reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-008",
+        "REG-007",
+        "REG-008",
+        "FND-010"
+      ]
+    },
+    {
+      "id": "PLT-015",
+      "title": "Evaluate optional SNS fanout with two consumers",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Platform/backend engineer and security reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-008",
+        "PLT-014"
+      ]
+    },
+    {
+      "id": "PLT-016",
+      "title": "Select or defer a workflow engine from one representative flow",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 170,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Platform/backend engineer and security reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-009",
+        "PLT-014"
+      ]
+    },
+    {
+      "id": "PLT-017",
+      "title": "Resolve hosting feasibility before fixed infrastructure spend",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 181,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform lead and security reviewer",
+      "size": "M",
+      "dependencies": [
+        "FND-005",
+        "REG-001"
+      ]
+    },
+    {
+      "id": "PLT-018",
+      "title": "Configure frontend delivery and exact origin boundaries",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 192,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/platform engineer and security reviewer",
+      "size": "M",
+      "dependencies": [
+        "FND-006",
+        "IAM-001",
+        "IAM-005",
+        "PLT-017"
+      ]
+    },
+    {
+      "id": "PLT-019",
+      "title": "Provision observable service alarms and routing",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 203,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform engineer and on-call owner",
+      "size": "M",
+      "dependencies": [
+        "PLT-006",
+        "PLT-012",
+        "FND-009"
+      ]
+    },
+    {
+      "id": "PLT-020",
+      "title": "Promote reviewed artifacts and configuration to one production cell",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 214,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Platform lead and independent release reviewer",
+      "size": "M",
+      "dependencies": [
+        "PLT-017",
+        "PLT-018",
+        "PLT-019",
+        "REL-002",
+        "REL-003",
+        "REL-005",
+        "REL-006",
+        "REL-008",
+        "REL-009"
+      ]
+    },
+    {
+      "id": "PLT-021",
+      "title": "Implement the database-serialized scheduler",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 225,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "FND-008",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "PLT-022",
+      "title": "Provision the rate-limit cache, WAF and synthetic probe",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 236,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "PLT-005"
+      ]
+    },
+    {
+      "id": "PLT-023",
+      "title": "Exercise database failover and second-region backup copy",
+      "file": "tasks/06-platform-events-performance.md",
+      "line": 247,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Backend/platform",
+      "size": "M",
+      "dependencies": [
+        "PLT-004"
+      ]
+    },
+    {
+      "id": "PRD-001",
+      "title": "Implement private creator onboarding",
+      "file": "tasks/02-product-media.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "IAM-006",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "PRD-002",
+      "title": "Implement brand onboarding and cell binding",
+      "file": "tasks/02-product-media.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "IAM-006",
+        "FND-012"
+      ]
+    },
+    {
+      "id": "PRD-003",
+      "title": "Publish opt-in discovery projections",
+      "file": "tasks/02-product-media.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-001",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "PRD-004",
+      "title": "Create versioned brief drafts",
+      "file": "tasks/02-product-media.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-002",
+        "FND-012",
+        "FND-013"
+      ]
+    },
+    {
+      "id": "PRD-005",
+      "title": "Publish briefs and accept immutable agreements",
+      "file": "tasks/02-product-media.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-004",
+        "IAM-008",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "PRD-006",
+      "title": "Implement assignment and revision transitions",
+      "file": "tasks/02-product-media.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-005",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "PRD-007",
+      "title": "Reserve and complete resumable private uploads",
+      "file": "tasks/02-product-media.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-006",
+        "FND-012",
+        "FND-005",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "PRD-008",
+      "title": "Build job-scoped media capability broker",
+      "file": "tasks/02-product-media.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-007",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "PRD-009",
+      "title": "Implement bounded media validation worker",
+      "file": "tasks/02-product-media.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-008",
+        "FND-011"
+      ]
+    },
+    {
+      "id": "PRD-010",
+      "title": "Promote exact processed versions immutably",
+      "file": "tasks/02-product-media.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-009",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "PRD-011",
+      "title": "Review exact asset versions",
+      "file": "tasks/02-product-media.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-010",
+        "PRD-006",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "PRD-012",
+      "title": "Enforce license lifecycle and media grants",
+      "file": "tasks/02-product-media.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-011",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "PRD-013",
+      "title": "Provide licensed library and agreement evidence",
+      "file": "tasks/02-product-media.md",
+      "line": 173,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-012"
+      ]
+    },
+    {
+      "id": "PRD-014",
+      "title": "Handle samples and temporary address grants",
+      "file": "tasks/02-product-media.md",
+      "line": 187,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-005",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "PRD-015",
+      "title": "Implement assignment-scoped collaboration",
+      "file": "tasks/02-product-media.md",
+      "line": 201,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-006",
+        "PRD-010"
+      ]
+    },
+    {
+      "id": "PRD-016",
+      "title": "Record creator-channel publishing evidence",
+      "file": "tasks/02-product-media.md",
+      "line": 215,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-011"
+      ]
+    },
+    {
+      "id": "PRD-017",
+      "title": "Implement disputes, report and block",
+      "file": "tasks/02-product-media.md",
+      "line": 229,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-015",
+        "IAM-010"
+      ]
+    },
+    {
+      "id": "PRD-018",
+      "title": "Implement explicit agency delegation",
+      "file": "tasks/02-product-media.md",
+      "line": 243,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-002",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "PRD-019",
+      "title": "Save permitted discovery searches and shortlists",
+      "file": "tasks/02-product-media.md",
+      "line": 257,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Product engineering",
+      "size": "M",
+      "dependencies": [
+        "PRD-003",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "REG-001",
+      "title": "Approve country and processor data policies",
+      "file": "tasks/04-region-privacy.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "FIN-001"
+      ]
+    },
+    {
+      "id": "REG-002",
+      "title": "Enforce canonical cell ownership",
+      "file": "tasks/04-region-privacy.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-001",
+        "FND-004",
+        "PRD-002"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "title": "Record purpose-specific notices and preferences",
+      "file": "tasks/04-region-privacy.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-001",
+        "IAM-006"
+      ]
+    },
+    {
+      "id": "REG-004",
+      "title": "Implement authenticated privacy-request intake",
+      "file": "tasks/04-region-privacy.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-001",
+        "IAM-006",
+        "FND-007"
+      ]
+    },
+    {
+      "id": "REG-005",
+      "title": "Produce redacted short-lived subject exports",
+      "file": "tasks/04-region-privacy.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-004",
+        "IAM-011"
+      ]
+    },
+    {
+      "id": "REG-006",
+      "title": "Persist restriction, erasure and scoped-hold state",
+      "file": "tasks/04-region-privacy.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-003",
+        "REG-004",
+        "FND-008"
+      ]
+    },
+    {
+      "id": "REG-007",
+      "title": "Persist independent recovery suppression records",
+      "file": "tasks/04-region-privacy.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-006",
+        "REG-011",
+        "FND-008",
+        "PLT-004"
+      ]
+    },
+    {
+      "id": "REG-008",
+      "title": "Configure retention and backup-copy expiry",
+      "file": "tasks/04-region-privacy.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-001",
+        "REG-007",
+        "PLT-004",
+        "PLT-021"
+      ]
+    },
+    {
+      "id": "REG-009",
+      "title": "Enable a separately gated European cell",
+      "file": "tasks/04-region-privacy.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-002",
+        "REG-007",
+        "REG-008",
+        "REG-012"
+      ]
+    },
+    {
+      "id": "REG-010",
+      "title": "Design explicit cross-region participation migration",
+      "file": "tasks/04-region-privacy.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Privacy/backend/security",
+      "size": "M",
+      "dependencies": [
+        "REG-009",
+        "PRD-005",
+        "FIN-012"
+      ]
+    },
+    {
+      "id": "REG-011",
+      "title": "Delete all derived objects and track processor receipts",
+      "file": "tasks/04-region-privacy.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Privacy/backend/platform",
+      "size": "M",
+      "dependencies": [
+        "REG-006",
+        "PRD-010",
+        "PLT-004"
+      ]
+    },
+    {
+      "id": "REG-012",
+      "title": "Add the workspace locator and two-cell simulation",
+      "file": "tasks/04-region-privacy.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Backend/privacy",
+      "size": "M",
+      "dependencies": [
+        "REG-002"
+      ]
+    },
+    {
+      "id": "REL-001",
+      "title": "Map security requirements to implementation evidence",
+      "file": "tasks/05-security-release.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "FND-001",
+        "REG-001"
+      ]
+    },
+    {
+      "id": "REL-002",
+      "title": "Run real-role tenancy and browser attack suite",
+      "file": "tasks/05-security-release.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "IAM-001",
+        "IAM-005",
+        "IAM-006",
+        "IAM-011",
+        "IAM-016",
+        "PRD-015",
+        "WEB-002",
+        "WEB-009",
+        "PLT-013"
+      ]
+    },
+    {
+      "id": "REL-003",
+      "title": "Verify hostile media and workload isolation",
+      "file": "tasks/05-security-release.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "PRD-010",
+        "PRD-012",
+        "PLT-004",
+        "PLT-005",
+        "PLT-006",
+        "PLT-008"
+      ]
+    },
+    {
+      "id": "REL-004",
+      "title": "Exercise money invariants before launch",
+      "file": "tasks/05-security-release.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "FIN-003",
+        "FIN-004",
+        "FIN-019",
+        "PRD-017"
+      ]
+    },
+    {
+      "id": "REL-005",
+      "title": "Rehearse restore with deletion and finance fencing",
+      "file": "tasks/05-security-release.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "REG-007",
+        "REG-008",
+        "FIN-003",
+        "PLT-004",
+        "PLT-014",
+        "PLT-023"
+      ]
+    },
+    {
+      "id": "REL-006",
+      "title": "Run representative mixed-workload load test",
+      "file": "tasks/05-security-release.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "FND-011",
+        "PRD-013",
+        "FIN-003",
+        "PLT-010",
+        "PLT-012"
+      ]
+    },
+    {
+      "id": "REL-007",
+      "title": "Verify accessibility, locale and mobile journeys",
+      "file": "tasks/05-security-release.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "WEB-003",
+        "WEB-004",
+        "WEB-005",
+        "WEB-006",
+        "WEB-007",
+        "WEB-008",
+        "OPS-016"
+      ]
+    },
+    {
+      "id": "REL-008",
+      "title": "Exercise on-call, secrets and incident response",
+      "file": "tasks/05-security-release.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "IAM-010",
+        "FND-009",
+        "REG-001",
+        "PLT-019",
+        "PLT-005",
+        "PLT-022"
+      ]
+    },
+    {
+      "id": "REL-009",
+      "title": "Commission independent deployed security assessment",
+      "file": "tasks/05-security-release.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "REL-001",
+        "REL-002",
+        "REL-003",
+        "REL-005"
+      ]
+    },
+    {
+      "id": "REL-010",
+      "title": "Approve and observe the initial production release",
+      "file": "tasks/05-security-release.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "REL-004",
+        "REL-006",
+        "REL-007",
+        "REL-008",
+        "REL-009",
+        "PLT-020"
+      ]
+    },
+    {
+      "id": "REL-011",
+      "title": "Prove automated payment safety before enabling it",
+      "file": "tasks/05-security-release.md",
+      "line": 145,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "REL-010",
+        "FIN-012",
+        "FIN-013",
+        "REG-002"
+      ]
+    },
+    {
+      "id": "REL-012",
+      "title": "Gate enterprise, agents and performance independently",
+      "file": "tasks/05-security-release.md",
+      "line": 159,
+      "status": "Not started",
+      "gate": "P2",
+      "owner_role": "Security/platform/quality",
+      "size": "M",
+      "dependencies": [
+        "REL-010"
+      ]
+    },
+    {
+      "id": "WEB-001",
+      "title": "Create accessible application primitives",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 5,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "FND-001",
+        "FND-002"
+      ]
+    },
+    {
+      "id": "WEB-002",
+      "title": "Wire session-aware navigation and authentication UX",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 19,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-001",
+        "IAM-003",
+        "IAM-005",
+        "OPS-001"
+      ]
+    },
+    {
+      "id": "WEB-003",
+      "title": "Build minimal creator and brand setup forms",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 33,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "PRD-001",
+        "PRD-002",
+        "REG-003"
+      ]
+    },
+    {
+      "id": "WEB-004",
+      "title": "Build brief editing and accepted-terms presentation",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 47,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "PRD-004",
+        "PRD-005"
+      ]
+    },
+    {
+      "id": "WEB-005",
+      "title": "Build version-specific content review controls",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 61,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "PRD-011",
+        "PRD-012",
+        "OPS-010"
+      ]
+    },
+    {
+      "id": "WEB-006",
+      "title": "Build assignment conversation and sample forms",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 75,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "PRD-014",
+        "PRD-015"
+      ]
+    },
+    {
+      "id": "WEB-007",
+      "title": "Build subject privacy and account controls",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 89,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "REG-004",
+        "REG-005",
+        "REG-006",
+        "IAM-012"
+      ]
+    },
+    {
+      "id": "WEB-008",
+      "title": "Build direct-payment evidence and invoice views",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 103,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-002",
+        "FIN-003",
+        "FIN-004",
+        "FIN-019"
+      ]
+    },
+    {
+      "id": "WEB-009",
+      "title": "Verify private frontend data and CSP boundaries",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 117,
+      "status": "Not started",
+      "gate": "P0",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-001",
+        "PLT-018"
+      ]
+    },
+    {
+      "id": "WEB-010",
+      "title": "Publish truthful localized product and pricing pages",
+      "file": "tasks/09-frontend-delivery.md",
+      "line": 131,
+      "status": "Not started",
+      "gate": "P1",
+      "owner_role": "Frontend/product",
+      "size": "M",
+      "dependencies": [
+        "WEB-001",
+        "REG-001",
+        "FIN-013"
+      ]
+    }
+  ]
+}

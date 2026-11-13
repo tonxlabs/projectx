@@ -1,0 +1,9 @@
+{
+  "duration": 87.0,
+  "sample_rate": 32000,
+  "channels": 2,
+  "bits": 16,
+  "peak": 0.8492431640625,
+  "rms": 0.13700064867651895,
+  "clipped_samples": 0
+}
