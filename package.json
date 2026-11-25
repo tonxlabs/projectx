@@ -6,6 +6,7 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "bun run --filter @projectx/web dev",
+    "dev:backend": "go -C backend run .",
     "build": "bun run --filter @projectx/web build",
     "start": "bun run --filter @projectx/web start",
     "typecheck": "bun run --workspaces --if-present typecheck"
