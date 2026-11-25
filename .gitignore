@@ -1,10 +1,23 @@
+# Dependencies
 node_modules
+
+# Build and test output
+.next
 dist
 out
 coverage
+
+# Generated TypeScript files
+next-env.d.ts
 *.tsbuildinfo
-*.log
+
+# Local environment and deployment settings
 .env
 .env.*
 !.env.example
+.vercel/
+
+# Logs and OS metadata
+*.log
+*.log.*
 .DS_Store

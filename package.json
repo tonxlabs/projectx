@@ -5,7 +5,10 @@
   "packageManager": "bun@1.4.5",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "typecheck": "bun check"
+    "dev": "bun run --filter @projectx/web dev",
+    "build": "bun run --filter @projectx/web build",
+    "start": "bun run --filter @projectx/web start",
+    "typecheck": "bun run --workspaces --if-present typecheck"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
