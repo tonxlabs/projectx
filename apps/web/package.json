@@ -1,5 +1,5 @@
 {
-  "name": "@projectx/web",
+  "name": "@byfolk/web",
   "private": true,
   "type": "module",
   "scripts": {
