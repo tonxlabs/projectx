@@ -1,4 +1,4 @@
-# Project X
+# Byfolk
 
 The Next.js app lives in `apps/web`. Use Bun to install dependencies and Node.js 20.9 or newer to run Next.js.
 
