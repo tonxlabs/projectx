@@ -3,16 +3,25 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.5",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "bun run --filter @byfolk/web dev",
     "dev:backend": "go -C backend run .",
     "build": "bun run --filter @byfolk/web build",
     "start": "bun run --filter @byfolk/web start",
-    "typecheck": "bun run --workspaces --if-present typecheck"
+    "typecheck": "bun run --workspaces --if-present typecheck",
+    "lint": "bun run --filter @byfolk/web lint",
+    "format": "bun run --filter @byfolk/web format",
+    "format:check": "bun run --filter @byfolk/web format:check",
+    "storybook": "bun run --filter @byfolk/web storybook",
+    "test:e2e": "bun run --filter @byfolk/web test:e2e"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "typescript": "^7.0.2"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

@@ -1,0 +1,40 @@
+import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+These come from the CSS variables in `app/globals.css`. Switch the theme in the toolbar to see dark mode.
+
+<ColorPalette>
+  <ColorItem
+    title="Brand"
+    subtitle="--brand-orange"
+    colors={{ orange: "#F0430F", ink: "#14161B", white: "#FFFFFF" }}
+  />
+  <ColorItem
+    title="Surfaces"
+    subtitle="background, card, muted"
+    colors={{
+      background: "var(--background)",
+      card: "var(--card)",
+      muted: "var(--muted)",
+      secondary: "var(--secondary)",
+    }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="foreground, muted-foreground"
+    colors={{ foreground: "var(--foreground)", "muted-foreground": "var(--muted-foreground)" }}
+  />
+  <ColorItem
+    title="Actions"
+    subtitle="primary, destructive, ring"
+    colors={{ primary: "var(--primary)", destructive: "var(--destructive)", ring: "var(--ring)" }}
+  />
+  <ColorItem
+    title="Lines"
+    subtitle="border, input"
+    colors={{ border: "var(--border)", input: "var(--input)" }}
+  />
+</ColorPalette>
