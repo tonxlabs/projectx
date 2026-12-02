@@ -21,3 +21,8 @@ next-env.d.ts
 *.log
 *.log.*
 .DS_Store
+storybook-static
+*storybook.log
+playwright-report
+test-results
+/playwright/.cache
