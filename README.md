@@ -46,13 +46,14 @@ Check it at [http://localhost:8080/health](http://localhost:8080/health). Set `P
 
 ## Git hooks
 
-[.pre-commit-config.yaml](.pre-commit-config.yaml) checks staged files on each commit. It runs Prettier, ESLint and the typecheck for `apps/web`, gofmt and `go vet` for `backend`, Gitleaks for secrets, and basic file checks. After `bun install`, set it up once per clone with [uv](https://docs.astral.sh/uv/):
+[.pre-commit-config.yaml](.pre-commit-config.yaml) checks staged files on each commit. It runs Prettier, ESLint and the typecheck for `apps/web`, gofmt and `go vet` for `backend`, Gitleaks for secrets, and basic file checks. After `bun install`, set it up once per clone with [uv](https://docs.astral.sh/uv/). This also covers every worktree of the clone, because worktrees share `.git/hooks`.
 
 ```sh
-uvx pre-commit install
+uv tool install pre-commit
+pre-commit install
 ```
 
-Run `uvx pre-commit run --all-files` to check the whole repo. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
+Run `pre-commit run --all-files` to check the whole repo. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
 
 ## CI and deployments
 
