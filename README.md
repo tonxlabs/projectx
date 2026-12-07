@@ -44,6 +44,16 @@ bun run dev:backend
 
 Check it at [http://localhost:8080/health](http://localhost:8080/health). Set `PORT` to use a different port.
 
+## Git hooks
+
+[.pre-commit-config.yaml](.pre-commit-config.yaml) checks staged files on each commit. It runs Prettier, ESLint and the typecheck for `apps/web`, gofmt and `go vet` for `backend`, Gitleaks for secrets, and basic file checks. After `bun install`, set it up once per clone with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uvx pre-commit install
+```
+
+Run `uvx pre-commit run --all-files` to check the whole repo. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
+
 ## CI and deployments
 
 GitHub Actions runs the web typecheck and production build, plus Go vet, tests, and compilation, on pull requests and pushes to `main`. The workflow is in [.github/workflows/ci.yml](.github/workflows/ci.yml).
