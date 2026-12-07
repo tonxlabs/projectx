@@ -50,10 +50,14 @@ Check it at [http://localhost:8080/health](http://localhost:8080/health). Set `P
 
 ```sh
 uv tool install pre-commit
-pre-commit install
+pre-commit install --allow-missing-config
 ```
 
-Run `pre-commit run --all-files` to check the whole repo. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
+`--allow-missing-config` lets you still commit on branches that don't have the config yet.
+
+Run `pre-commit run --all-files` to check every file. Gitleaks is the exception: it scans only staged changes, even with `--all-files`. To scan the repository's whole history for secrets, run `go run github.com/zricethezav/gitleaks/v8@v8.30.0 git`.
+
+The typecheck and `go vet` check the whole project, so they run on every commit. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
 
 ## CI and deployments
 
