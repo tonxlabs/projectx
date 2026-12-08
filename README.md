@@ -43,29 +43,3 @@ bun run dev:backend
 ```
 
 Check it at [http://localhost:8080/health](http://localhost:8080/health). Set `PORT` to use a different port.
-
-## CI and deployments
-
-GitHub Actions runs the web typecheck and production build, plus Go vet, tests, and compilation, on pull requests and pushes to `main`. The workflow is in [.github/workflows/ci.yml](.github/workflows/ci.yml).
-
-| Service | One-time setup | Verify the first deploy |
-| --- | --- | --- |
-| Vercel frontend | Import `tonxlabs/projectx` via the GitHub integration. Select `apps/web` as the Root Directory, allow the build to include files outside that directory for the root Bun workspace, select Node.js 24.x, and use `main` for production. [App config](apps/web/vercel.json) · [Monorepo guide](https://vercel.com/docs/monorepos) | Open the homepage on the production URL. Open a pull request with a web change and follow its preview link. |
-| Render API | In **New → Blueprint**, connect the repository on `main` and apply [render.yaml](render.yaml). It defines a free Go web service in `backend` and waits for passing CI on subsequent automatic deploys. [Blueprint guide](https://render.com/docs/blueprint-spec) | Visit `https://<assigned-service-host>/health` and look for `{"status":"ok"}`. |
-
-## Infisical KMS
-
-The [Terraform configuration](infra/infisical/main.tf) provisions a non-exportable AES-256-GCM encryption key in an existing Infisical **KMS** project. The current API serves a health check and requires no KMS credentials to deploy.
-
-1. A project administrator creates or selects the KMS project for the target environment. Give a provisioning machine identity permission to manage keys there. For Universal Auth, supply its client ID and secret through the shell environment as `INFISICAL_UNIVERSAL_AUTH_CLIENT_ID` and `INFISICAL_UNIVERSAL_AUTH_CLIENT_SECRET`. Set `INFISICAL_AUTH_METHOD=universal`. Set `INFISICAL_HOST` if your organization uses a regional or self-hosted endpoint. [Provider authentication](https://registry.terraform.io/providers/Infisical/infisical/latest/docs)
-2. Set `TF_VAR_kms_project_id` to the target project ID. Use the same Terraform state for subsequent runs against that project and separate state for each environment. Terraform defaults to local state. For shared environments, configure your team's protected remote state backend before the first apply.
-3. From the repository root, run the following commands. Review the proposed project and key before approving the apply.
-
-```sh
-terraform -chdir=infra/infisical init
-terraform -chdir=infra/infisical plan
-terraform -chdir=infra/infisical apply
-terraform -chdir=infra/infisical output -raw kms_key_id
-```
-
-Confirm the returned key ID in the selected project's Key Management page. When a backend feature needs encryption, grant its own machine identity encrypt/decrypt access to this key and configure its credentials on Render. Keep key administration with the provisioning identity. [Infisical KMS keys](https://infisical.com/docs/documentation/platform/kms/keys)
