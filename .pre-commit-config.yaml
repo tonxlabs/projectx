@@ -1,0 +1,64 @@
+# Git hooks, run with pre-commit (https://pre-commit.com) or prek.
+# Setup once per clone: `uv tool install pre-commit && pre-commit install --allow-missing-config`.
+# Run on everything: `pre-commit run --all-files`.
+# The web hooks use apps/web's own Prettier and ESLint, so run `bun install` first.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-json
+        exclude: (^|/)tsconfig\.json$  # JSONC: allows comments
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # apps/web's tools are installed in apps/web/node_modules, so the hooks run there
+      # and strip the apps/web/ prefix from the staged paths.
+      - id: prettier
+        name: prettier (apps/web)
+        language: system
+        files: ^apps/web/
+        types: [text]
+        entry: bash -c 'cd apps/web && node_modules/.bin/prettier --write --ignore-unknown "${@#apps/web/}"' --
+
+      - id: eslint
+        name: eslint (apps/web)
+        language: system
+        files: ^apps/web/.*\.(js|jsx|mjs|cjs|ts|tsx)$
+        entry: bash -c 'cd apps/web && node_modules/.bin/eslint --fix "${@#apps/web/}"' --
+
+      - id: typecheck
+        name: typecheck (apps/web)
+        language: system
+        # Project-wide checks run on every commit: a file filter would skip deletions
+        # and module-file-only changes (go.mod) that still break the build.
+        always_run: true
+        pass_filenames: false
+        entry: bun run typecheck
+
+      - id: gofmt
+        name: gofmt (backend)
+        language: system
+        types: [go]
+        entry: gofmt -l -w
+
+      - id: go-vet
+        name: go vet (backend)
+        language: system
+        always_run: true
+        pass_filenames: false
+        entry: go -C backend vet ./...

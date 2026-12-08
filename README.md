@@ -43,3 +43,18 @@ bun run dev:backend
 ```
 
 Check it at [http://localhost:8080/health](http://localhost:8080/health). Set `PORT` to use a different port.
+
+## Git hooks
+
+[.pre-commit-config.yaml](.pre-commit-config.yaml) checks staged files on each commit. It runs Prettier, ESLint and the typecheck for `apps/web`, gofmt and `go vet` for `backend`, Gitleaks for secrets, and basic file checks. After `bun install`, set it up once per clone with [uv](https://docs.astral.sh/uv/). This also covers every worktree of the clone, because worktrees share `.git/hooks`.
+
+```sh
+uv tool install pre-commit
+pre-commit install --allow-missing-config
+```
+
+`--allow-missing-config` lets you still commit on branches that don't have the config yet.
+
+Run `pre-commit run --all-files` to check every file. Gitleaks is the exception: it scans only staged changes, even with `--all-files`. To scan the repository's whole history for secrets, run `go run github.com/zricethezav/gitleaks/v8@v8.30.0 git`.
+
+The typecheck and `go vet` check the whole project, so they run on every commit. Hooks that fix files (Prettier, ESLint, gofmt, whitespace) stop the commit: review the changes, stage them, and commit again.
