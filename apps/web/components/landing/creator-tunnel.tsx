@@ -24,6 +24,8 @@ type Side = "left" | "right" | "top" | "bottom";
 // Each wall is a strip of cells running away from the viewer, split into two lanes.
 // The strip holds the same pattern twice so the forward drift loops seamlessly.
 const CELLS = 4;
+// Most clips that may decode at the same time.
+const MAX_PLAYING = 6;
 const LANES = 2;
 
 // [lane, cell] positions that hold a clip. Empty cells only show the grid lines.
@@ -53,12 +55,10 @@ const filled: Record<Side, Array<[number, number]>> = {
 const clipOffset: Record<Side, number> = { left: 0, right: 4, top: 8, bottom: 1 };
 
 const wallClass: Record<Side, string> = {
-  left: "left-0 top-0 h-full w-(--tunnel-depth) origin-left [transform:rotateY(90deg)] [mask-image:linear-gradient(to_right,#000_10%,transparent_92%)]",
-  right:
-    "right-0 top-0 h-full w-(--tunnel-depth) origin-right [transform:rotateY(-90deg)] [mask-image:linear-gradient(to_left,#000_10%,transparent_92%)]",
-  top: "left-0 top-0 w-full h-(--tunnel-depth) origin-top [transform:rotateX(-90deg)] [mask-image:linear-gradient(to_bottom,#000_10%,transparent_92%)]",
-  bottom:
-    "left-0 bottom-0 w-full h-(--tunnel-depth) origin-bottom [transform:rotateX(90deg)] [mask-image:linear-gradient(to_top,#000_10%,transparent_92%)]",
+  left: "left-0 top-0 h-full w-(--tunnel-depth) origin-left [transform:rotateY(90deg)]",
+  right: "right-0 top-0 h-full w-(--tunnel-depth) origin-right [transform:rotateY(-90deg)]",
+  top: "left-0 top-0 w-full h-(--tunnel-depth) origin-top [transform:rotateX(-90deg)]",
+  bottom: "left-0 bottom-0 w-full h-(--tunnel-depth) origin-bottom [transform:rotateX(90deg)]",
 };
 
 const trackClass: Record<Side, string> = {
@@ -74,7 +74,7 @@ function Wall({ side }: { side: Side }) {
 
   return (
     <div className={cn("absolute overflow-hidden", wallClass[side])}>
-      <div className={cn("absolute flex", trackClass[side])}>
+      <div className={cn("absolute flex will-change-transform", trackClass[side])}>
         {[0, 1].flatMap((copy) =>
           Array.from({ length: CELLS }, (_, cell) => (
             <div
@@ -97,7 +97,7 @@ function Wall({ side }: { side: Side }) {
                   >
                     {clip && (
                       <video
-                        className="size-full rounded-lg bg-muted object-cover shadow-lg shadow-black/10"
+                        className="size-full rounded-lg bg-muted object-cover"
                         src={`/videos/creators/${clip}.mp4`}
                         poster={`/videos/creators/${clip}.webp`}
                         muted
@@ -128,7 +128,8 @@ export function CreatorTunnel({ className }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
-  // Only decode video while the hero is on screen.
+  // Decoding many videos at once is what makes a hero like this stutter, so only the
+  // few clips that are near the viewer play. Far, tiny clips stay on their poster frame.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -138,14 +139,45 @@ export function CreatorTunnel({ className }: { className?: string }) {
       for (const video of videos) video.pause();
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
+
+    let heroVisible = false;
+    const update = () => {
+      const viewport = { w: window.innerWidth, h: window.innerHeight };
+      const minSize = Math.min(viewport.w, viewport.h) * 0.18;
+      const near = heroVisible
+        ? videos
+            .map((video) => ({ video, rect: video.getBoundingClientRect() }))
+            .filter(
+              ({ rect }) =>
+                rect.right > 0 &&
+                rect.bottom > 0 &&
+                rect.left < viewport.w &&
+                rect.top < viewport.h &&
+                Math.min(rect.width, rect.height) > minSize,
+            )
+            .sort((a, b) => b.rect.width * b.rect.height - a.rect.width * a.rect.height)
+            .slice(0, MAX_PLAYING)
+            .map(({ video }) => video)
+        : [];
       for (const video of videos) {
-        if (entry?.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        if (near.includes(video)) {
+          if (video.paused) video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
       }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      heroVisible = entry?.isIntersecting ?? false;
+      update();
     });
     observer.observe(root);
-    return () => observer.disconnect();
+    const interval = window.setInterval(update, 500);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(interval);
+    };
   }, [reduceMotion]);
 
   return (

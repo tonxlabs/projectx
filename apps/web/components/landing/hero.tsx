@@ -86,7 +86,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: easeOutExpo }}
-          className="rounded-full border border-border bg-background/80 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase backdrop-blur"
+          className="rounded-full border border-border bg-background px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase"
         >
           The workspace for creator campaigns
         </motion.p>
@@ -157,7 +157,7 @@ export function Hero() {
           <Button asChild className="h-12 px-5 shadow-lg shadow-primary/20">
             <Link href="/signup/creator">Join as a creator</Link>
           </Button>
-          <Button asChild variant="outline" className="h-12 bg-background/80 px-5 backdrop-blur">
+          <Button asChild variant="outline" className="h-12 bg-background px-5">
             <Link href="/signup/brand">Join as a brand</Link>
           </Button>
         </motion.div>
