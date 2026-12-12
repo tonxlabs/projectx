@@ -66,8 +66,8 @@
 }
 
 @theme inline {
-  /* Swap these for the brand typefaces once they are chosen in Figma. */
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  /* Inter, matching the Byfolk Figma kit. Loaded in app/layout.tsx. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-brand: var(--brand-orange);
@@ -96,6 +96,18 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
@@ -104,6 +116,18 @@
   }
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-marquee {
+      animation: none;
+    }
+  }
+  [id] {
+    scroll-margin-top: 5rem;
   }
   html.dark {
     color-scheme: dark;
