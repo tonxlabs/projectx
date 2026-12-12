@@ -99,32 +99,6 @@
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-marquee: marquee 40s linear infinite;
-  --animate-tunnel-x-neg: tunnel-x-neg 26s linear infinite;
-  --animate-tunnel-x-pos: tunnel-x-pos 26s linear infinite;
-  --animate-tunnel-y-neg: tunnel-y-neg 26s linear infinite;
-  --animate-tunnel-y-pos: tunnel-y-pos 26s linear infinite;
-
-  /* Hero tunnel: each wall's track moves one wall-depth towards the viewer, then loops. */
-  @keyframes tunnel-x-neg {
-    to {
-      transform: translateX(calc(var(--tunnel-depth) * -1));
-    }
-  }
-  @keyframes tunnel-x-pos {
-    to {
-      transform: translateX(var(--tunnel-depth));
-    }
-  }
-  @keyframes tunnel-y-neg {
-    to {
-      transform: translateY(calc(var(--tunnel-depth) * -1));
-    }
-  }
-  @keyframes tunnel-y-pos {
-    to {
-      transform: translateY(var(--tunnel-depth));
-    }
-  }
 
   @keyframes marquee {
     from {
@@ -148,11 +122,7 @@
     html {
       scroll-behavior: auto;
     }
-    .animate-marquee,
-    .animate-tunnel-x-neg,
-    .animate-tunnel-x-pos,
-    .animate-tunnel-y-neg,
-    .animate-tunnel-y-pos {
+    .animate-marquee {
       animation: none;
     }
   }

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 
-import { CreatorTunnel } from "@/components/landing/creator-tunnel";
+import { TunnelVideo } from "@/components/landing/tunnel-video";
 import { easeOutExpo } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
@@ -79,7 +79,7 @@ function OfferStatusCard() {
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-background lg:min-h-[calc(100svh-76px)]">
-      <CreatorTunnel />
+      <TunnelVideo />
 
       <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center md:px-8">
         <motion.p

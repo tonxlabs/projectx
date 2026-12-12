@@ -1,8 +1,7 @@
 # Hero creator clips
 
-Short muted loops for the landing hero tunnel. Each is a 6 second, 300×400 crop of the
-360p preview from Mixkit, re-encoded with H.264 (no audio). The `.webp` next to each clip
-is its poster frame.
+Source clips for the hero tunnel video (see ../README.md). Each is a 6 second, 300×400
+crop of the 360p preview from Mixkit, re-encoded with H.264 (no audio).
 
 All clips are under the Mixkit Stock Video Free License (https://mixkit.co/license/#videoFree):
 free for commercial use, no attribution required.
