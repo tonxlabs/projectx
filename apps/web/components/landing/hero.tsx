@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowDownIcon, CheckIcon, FileTextIcon, WalletIcon } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
+import { CreatorTunnel } from "@/components/landing/creator-tunnel";
 import { easeOutExpo } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
@@ -77,28 +77,25 @@ function OfferStatusCard() {
 }
 
 export function Hero() {
-  const photoRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: photoRef, offset: ["start start", "end start"] });
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-
   return (
-    <section className="relative overflow-hidden bg-accent">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[1fr_minmax(0,1.05fr)] lg:gap-12 lg:py-16">
-        <div className="flex flex-col items-start gap-6">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: easeOutExpo }}
-            className="rounded-full bg-background/70 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase"
-          >
-            The workspace for creator campaigns
-          </motion.p>
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-background lg:min-h-[calc(100svh-76px)]">
+      <CreatorTunnel />
 
-          <h1 className="font-bold">
-            <span className="block text-[44px] leading-[1.1] tracking-[-0.05em] sm:text-[58px] lg:text-[66px]">
-              {headline.map((word, i) => (
-                <span key={word} className="inline-block overflow-hidden pb-1 align-bottom">
+      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-5 py-20 text-center md:px-8">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: easeOutExpo }}
+          className="rounded-full border border-border bg-background/80 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase backdrop-blur"
+        >
+          The workspace for creator campaigns
+        </motion.p>
+
+        <h1 className="font-bold">
+          <span className="block text-[44px] leading-[1.1] tracking-[-0.05em] sm:text-[58px] lg:text-[72px]">
+            {headline.map((word, i) => (
+              <Fragment key={word}>
+                <span className="inline-block overflow-hidden pb-1 align-bottom">
                   <motion.span
                     className="inline-block"
                     initial={{ y: "105%" }}
@@ -106,110 +103,84 @@ export function Hero() {
                     transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.1 + i * 0.08 }}
                   >
                     {word}
-                    {i < headline.length - 1 ? " " : ""}
                   </motion.span>
                 </span>
-              ))}
-            </span>
-            <span className="relative inline-block overflow-hidden pb-2 align-bottom">
-              <motion.span
-                className="inline-block text-[54px] leading-[1.2] tracking-[-0.03em] text-brand sm:text-[68px] lg:text-[76px]"
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.38 }}
-              >
-                together.
-              </motion.span>
-              <svg
-                viewBox="0 0 300 16"
-                className="absolute bottom-0 left-0 h-3 w-full text-brand"
-                aria-hidden
-                preserveAspectRatio="none"
-              >
-                <motion.path
-                  d="M3 11 C 70 3, 160 3, 297 9"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 0.9, ease: easeOutExpo, delay: 0.9 }}
-                />
-              </svg>
-            </span>
-          </h1>
+                {i < headline.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </span>
+          <span className="relative inline-block overflow-hidden pb-2 align-bottom">
+            <motion.span
+              className="inline-block text-[54px] leading-[1.2] tracking-[-0.03em] text-brand sm:text-[68px] lg:text-[82px]"
+              initial={{ y: "105%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.38 }}
+            >
+              together.
+            </motion.span>
+            <svg
+              viewBox="0 0 300 16"
+              className="absolute bottom-0 left-0 h-3 w-full text-brand"
+              aria-hidden
+              preserveAspectRatio="none"
+            >
+              <motion.path
+                d="M3 11 C 70 3, 160 3, 297 9"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, ease: easeOutExpo, delay: 0.9 }}
+              />
+            </svg>
+          </span>
+        </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.5 }}
-            className="max-w-[468px] text-lg leading-relaxed text-muted-foreground sm:text-xl"
-          >
-            Brief a creator, agree on clear terms, review the work and pay, all in one shared
-            workspace.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.6 }}
-            className="flex flex-wrap gap-3"
-          >
-            <Button asChild className="h-12 px-5">
-              <Link href="/signup/creator">Join as a creator</Link>
-            </Button>
-            <Button asChild variant="outline" className="h-12 px-5">
-              <Link href="/signup/brand">Join as a brand</Link>
-            </Button>
-          </motion.div>
-
-          <motion.a
-            href="#whats-in-an-offer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
-            className="group inline-flex items-center gap-2 rounded-md px-1 py-2 text-sm font-medium"
-          >
-            See how an offer works
-            <ArrowDownIcon className="size-4 transition-transform group-hover:translate-y-0.5" />
-          </motion.a>
-        </div>
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.5 }}
+          className="max-w-[468px] text-lg leading-relaxed text-muted-foreground sm:text-xl"
+        >
+          Brief a creator, agree on clear terms, review the work and pay, all in one shared
+          workspace.
+        </motion.p>
 
         <motion.div
-          ref={photoRef}
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: easeOutExpo, delay: 0.15 }}
-          className="relative aspect-[626/550] w-full overflow-hidden rounded-[20px]"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: easeOutExpo, delay: 0.6 }}
+          className="flex flex-wrap justify-center gap-3"
         >
-          <motion.div style={{ scale: photoScale, y: photoY }} className="absolute inset-0">
-            <Image
-              src="/images/studio-team.webp"
-              alt="A creator and a brand manager reviewing printed campaign swatches together"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.7 }}
-            className="absolute bottom-5 left-5"
-          >
-            <OfferStatusCard />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.95 }}
-            className="absolute top-5 right-5 hidden rounded-full bg-card/95 px-3.5 py-2 text-xs font-medium text-card-foreground shadow-lg shadow-black/10 sm:block"
-          >
-            $250 · 1 revision · 12-month usage
-          </motion.div>
+          <Button asChild className="h-12 px-5 shadow-lg shadow-primary/20">
+            <Link href="/signup/creator">Join as a creator</Link>
+          </Button>
+          <Button asChild variant="outline" className="h-12 bg-background/80 px-5 backdrop-blur">
+            <Link href="/signup/brand">Join as a brand</Link>
+          </Button>
         </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: easeOutExpo, delay: 0.75 }}
+          className="mt-2"
+        >
+          <OfferStatusCard />
+        </motion.div>
+
+        <motion.a
+          href="#whats-in-an-offer"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.9 }}
+          className="group inline-flex items-center gap-2 rounded-md px-1 py-2 text-sm font-medium"
+        >
+          See how an offer works
+          <ArrowDownIcon className="size-4 transition-transform group-hover:translate-y-0.5" />
+        </motion.a>
       </div>
     </section>
   );
