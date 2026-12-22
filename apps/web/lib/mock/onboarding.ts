@@ -1,5 +1,5 @@
 /**
- * Mock data and a tiny sessionStorage store for the onboarding screens.
+ * Mock data and a tiny localStorage store for the onboarding screens.
  *
  * There is no backend yet. Every "submit" waits briefly and moves to the next
  * screen. Swap these helpers for API calls when the Go service grows the
@@ -82,7 +82,53 @@ export type OnboardingDraft = {
   languages?: string;
   formats?: string;
   joinedRoster?: boolean;
+  category?: string;
+  /** Code of the invite the creator accepted, if they came in through one. */
+  acceptedOffer?: string;
+  briefs?: Brief[];
 };
+
+/** A product brief a brand saves in its workspace (user flow step 1). */
+export type Brief = {
+  id: string;
+  title: string;
+  summary: string;
+  deliverable: string;
+  format: string;
+  language: string;
+  deadlineDays: string;
+  revisions: string;
+  fee: string;
+  currency: string;
+  sample: string;
+  usage: string;
+  updatedAt: number;
+};
+
+export const briefOptions = {
+  formats: ["Short-form video", "Long-form video", "Photos", "Stories", "UGC for ads"],
+  languages: ["English", "Hindi", "Mandarin", "Spanish", "French", "German", "Tamil"],
+  revisions: ["No revisions", "1 revision", "2 revisions", "3 revisions"],
+  currencies: ["USD", "GBP", "EUR", "INR", "AUD", "CAD", "SGD"],
+  usage: [
+    "Organic social, 6 months",
+    "Organic social, 12 months",
+    "Organic and paid ads, 3 months",
+    "Organic and paid ads, 12 months",
+  ],
+};
+
+export function getBrief(draft: OnboardingDraft, id: string): Brief | undefined {
+  return draft.briefs?.find((brief) => brief.id === id);
+}
+
+/** Creates or updates a brief and returns its id. */
+export function saveBrief(brief: Omit<Brief, "id" | "updatedAt"> & { id?: string }): string {
+  const id = brief.id ?? `brief-${Date.now().toString(36)}`;
+  const others = (readDraft().briefs ?? []).filter((b) => b.id !== id);
+  saveDraft({ briefs: [{ ...brief, id, updatedAt: Date.now() }, ...others] });
+  return id;
+}
 
 const STORAGE_KEY = "byfolk:onboarding";
 const EMPTY: OnboardingDraft = Object.freeze({});
@@ -100,7 +146,7 @@ let cache: { raw: string | null; value: OnboardingDraft } = { raw: null, value: 
 
 export function readDraft(): OnboardingDraft {
   if (typeof window === "undefined") return EMPTY;
-  const raw = window.sessionStorage.getItem(STORAGE_KEY);
+  const raw = window.localStorage.getItem(STORAGE_KEY);
   // Return the same object while storage is unchanged (useSyncExternalStore needs that).
   if (raw === cache.raw) return cache.value;
   let value = EMPTY;
@@ -115,7 +161,7 @@ export function readDraft(): OnboardingDraft {
 
 function writeDraft(draft: OnboardingDraft) {
   if (typeof window === "undefined") return;
-  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
   listeners.forEach((listener) => listener());
 }
 

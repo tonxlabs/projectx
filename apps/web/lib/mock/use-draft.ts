@@ -8,3 +8,14 @@ import { emptyDraft, readDraft, subscribeDraft, type OnboardingDraft } from "./o
 export function useDraft(): OnboardingDraft {
   return useSyncExternalStore(subscribeDraft, readDraft, () => emptyDraft);
 }
+
+const noopSubscribe = () => () => {};
+
+/** False during server render and hydration, true once the browser store can be read. */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+}

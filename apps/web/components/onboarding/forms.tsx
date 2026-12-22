@@ -377,7 +377,7 @@ export function OrganizationForm() {
 export function WorkspaceForm() {
   const router = useRouter();
   const { errors, pending, formProps } = useMockForm((data) => {
-    saveDraft({ workspace: text(data, "product") });
+    saveDraft({ workspace: text(data, "product"), category: text(data, "category") });
     router.push("/workspace/brand");
   });
 
@@ -534,7 +534,11 @@ export function ConfirmInviteForm({ offer }: { offer: Offer }) {
 export function AcceptOfferForm({ offer }: { offer: Offer }) {
   const router = useRouter();
   const { errors, pending, formProps } = useMockForm((data) => {
-    startDraft({ accountType: "creator", fullName: text(data, "legalName") });
+    startDraft({
+      accountType: "creator",
+      fullName: text(data, "legalName"),
+      acceptedOffer: offer.code,
+    });
     router.push(`/invite/${offer.code}/accepted`);
   });
 
