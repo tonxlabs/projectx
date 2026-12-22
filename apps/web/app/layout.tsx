@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ThemeProvider } from "@/components/theme-provider";
+
+import "@fontsource-variable/inter";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Byfolk",
-  description: "A workspace for creator marketing campaigns.",
+  title: { default: "Byfolk", template: "%s · Byfolk" },
+  description:
+    "Brief a creator, agree on clear terms, review the work and pay, all in one shared workspace.",
   icons: { icon: "/brand/byfolk-icon.svg" },
 };
 
@@ -22,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
       </body>
     </html>
