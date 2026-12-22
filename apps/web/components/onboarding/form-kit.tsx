@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 type Errors = Record<string, string>;
 
-function messageFor(el: HTMLInputElement | HTMLSelectElement): string {
+function messageFor(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string {
   const v = el.validity;
   if (el.dataset.error && !v.valid) return el.dataset.error;
   if (v.valueMissing) {
@@ -32,7 +32,10 @@ function messageFor(el: HTMLInputElement | HTMLSelectElement): string {
  * button shows a loading state. `onValid` usually saves to the mock store and
  * navigates to the next step.
  */
-export function useMockForm(onValid: (data: FormData) => void | Promise<void>) {
+export function useMockForm(
+  // Return "stay" when the screen doesn't change, so the button re-enables.
+  onValid: (data: FormData) => void | "stay" | Promise<void | "stay">,
+) {
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
 
@@ -44,7 +47,9 @@ export function useMockForm(onValid: (data: FormData) => void | Promise<void>) {
 
     for (const el of Array.from(form.elements)) {
       if (
-        (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) &&
+        (el instanceof HTMLInputElement ||
+          el instanceof HTMLSelectElement ||
+          el instanceof HTMLTextAreaElement) &&
         el.name &&
         !el.validity.valid
       ) {
@@ -61,8 +66,9 @@ export function useMockForm(onValid: (data: FormData) => void | Promise<void>) {
 
     setPending(true);
     await fakeRequest();
-    await onValid(new FormData(form));
-    // Stay pending: the next screen replaces this one.
+    const result = await onValid(new FormData(form));
+    // Otherwise stay pending: the next screen replaces this one.
+    if (result === "stay") setPending(false);
   }
 
   // Clear a field's message as soon as the person edits it.
@@ -149,6 +155,35 @@ export function Field({ label, hint, error, labelAction, className, ...props }: 
         aria-invalid={error ? true : undefined}
         aria-describedby={error || hint ? messageId : undefined}
         className={cn("h-11 bg-background px-3.5", className)}
+        {...props}
+      />
+      <FieldMessage id={messageId} error={error} hint={hint} />
+    </div>
+  );
+}
+
+type TextareaFieldProps = ComponentProps<"textarea"> & {
+  label: string;
+  name: string;
+  hint?: ReactNode;
+  error?: string;
+};
+
+export function TextareaField({ label, hint, error, className, ...props }: TextareaFieldProps) {
+  const id = useId();
+  const messageId = `${id}-message`;
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <textarea
+        id={id}
+        rows={3}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error || hint ? messageId : undefined}
+        className={cn(
+          "w-full min-w-0 resize-y rounded-md border border-input bg-background px-3.5 py-2.5 text-base shadow-xs outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30",
+          className,
+        )}
         {...props}
       />
       <FieldMessage id={messageId} error={error} hint={hint} />

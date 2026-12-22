@@ -42,6 +42,7 @@ test("independent creator: sign up, profile, preview, join roster", async ({ pag
 
   await expect(page).toHaveURL(/\/workspace\/creator$/);
   await expect(page.getByRole("heading", { name: "Welcome, Maya." })).toBeVisible();
+  await expect(page.getByText("In the roster")).toBeVisible();
 });
 
 test("brand owner: sign up, organization, first workspace", async ({ page }) => {
@@ -65,9 +66,28 @@ test("brand owner: sign up, organization, first workspace", async ({ page }) => 
   await submit(page, "Create workspace");
 
   await expect(page).toHaveURL(/\/workspace\/brand$/);
-  await expect(
-    page.getByText("Fieldwork Ltd · Everyday skincare workspace is ready."),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Everyday skincare", level: 1 })).toBeVisible();
+  await expect(page.getByText("Brand checks pending")).toBeVisible();
+
+  // Save a brief, come back to it, and preview the creator's view.
+  await page.getByRole("link", { name: "Write your first brief" }).click();
+  await expect(page.getByLabel("Brief title")).toHaveValue("Everyday skincare");
+  await page.getByLabel("Deliverable").fill("One 30-second vertical video.");
+  await page.getByLabel("Fee").fill("250");
+  await page.getByLabel("Usage rights").selectOption("Organic social, 12 months");
+  await submit(page, "Save brief");
+  await expect(page.getByRole("status").filter({ hasText: "Brief saved" })).toBeVisible();
+  await expect(page).toHaveURL(/\/workspace\/brand\/briefs\/brief-/);
+
+  await page.getByRole("link", { name: "Back to workspace" }).click();
+  await page.getByRole("link", { name: /Everyday skincare.*Draft/ }).click();
+  await expect(page.getByLabel("Fee")).toHaveValue("250");
+
+  await submit(page, "Preview creator view");
+  await expect(page).toHaveURL(/\/preview$/);
+  await expect(page.getByText("Fieldwork Ltd sent you an offer")).toBeVisible();
+  await expect(page.getByText("USD 250, paid directly by Fieldwork Ltd.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continue to accept" })).toBeDisabled();
 });
 
 test("invited creator: confirm code, review offer, accept", async ({ page }) => {
@@ -93,6 +113,9 @@ test("invited creator: confirm code, review offer, accept", async ({ page }) => 
 
   await expect(page).toHaveURL(/\/accepted$/);
   await expect(page.getByRole("heading", { name: "You’re all set" })).toBeVisible();
+  await page.getByRole("link", { name: "Go to your assignment" }).click();
+  await expect(page.getByRole("heading", { name: "Your assignment" })).toBeVisible();
+  await expect(page.getByText("Offer accepted")).toBeVisible();
 });
 
 test("invited creator can decline", async ({ page }) => {

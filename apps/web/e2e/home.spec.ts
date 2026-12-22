@@ -48,3 +48,13 @@ test("theme toggle switches between light and dark", async ({ page }) => {
   await page.getByRole("button", { name: "Toggle theme" }).click();
   await expect(html).toHaveClass(/dark/);
 });
+
+test("mobile menu opens the section links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.locator("#mobile-menu");
+  await expect(menu.getByRole("link", { name: "Log in" })).toBeVisible();
+  await menu.getByRole("link", { name: "FAQ" }).click();
+  await expect(page.locator("#mobile-menu")).toHaveCount(0);
+});
