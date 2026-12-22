@@ -41,6 +41,10 @@
     : { "--cell": "420px", "--depth": "1680px", "--persp": "700px", "--pad": "24px", "--glow": "ellipse at center", "--glow-mid": "30%", "--glow-end": "64%" };
   for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);
 
+  // The walls move one depth per PERIOD, and each clip is a seamless CLIP-second loop,
+  // so PERIOD must be a multiple of CLIP for the whole video to loop seamlessly.
+  const PERIOD = 24;
+  const CLIP = 6;
   const clips = ["34476", "50422", "42308", "34478", "42323", "50406", "42316", "49647", "34483"];
   const filled = {
     left: [[0, 0], [1, 1], [0, 2], [1, 3]],
@@ -69,6 +73,9 @@
           if (slot !== undefined) {
             const v = document.createElement("video");
             v.src = "clips/creator-" + clips[(offset[side] + slot) % clips.length] + ".mp4";
+            // Stagger tiles so the clips do not all crossfade together. Both copies of a
+            // tile share a phase, so the wall still loops seamlessly.
+            v.dataset.phase = String((offset[side] * 1.3 + slot * 2.1) % CLIP);
             v.muted = true;
             v.preload = "auto";
             lane.append(v);
@@ -81,10 +88,7 @@
     room.append(wall);
   }
 
-  // Seek the whole scene to time t (seconds). The walls move one depth per PERIOD,
-  // and each clip is 6 s long, so PERIOD must be a multiple of 6 for a seamless loop.
-  const PERIOD = 24;
-  const CLIP = 6;
+  // Seek the whole scene to time t (seconds).
   window.seek = async (t) => {
     const depth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--depth"));
     const d = ((t % PERIOD) / PERIOD) * depth;
@@ -95,7 +99,7 @@
     const videos = [...document.querySelectorAll("video")];
     await Promise.all(videos.map((v) => new Promise((res) => {
       // Always seek (a fresh video at 0 s has no painted frame yet), never to exactly 0.
-      const target = Math.max(0.001, Math.min(t % CLIP, v.duration - 0.01));
+      const target = Math.max(0.001, Math.min((t + Number(v.dataset.phase || 0)) % CLIP, v.duration - 0.01));
       v.addEventListener("seeked", () => requestAnimationFrame(() => res()), { once: true });
       v.currentTime = target;
     })));

@@ -1,7 +1,8 @@
 # Hero creator clips
 
 Source clips for the hero tunnel video (see ../README.md). Each is a 6 second, 300×400
-crop of the 360p preview from Mixkit, re-encoded with H.264 (no audio).
+crop of the 360p preview from Mixkit, re-encoded with H.264 (no audio). The first second
+crossfades from the moment just after the clip's end, so each clip loops without a cut.
 
 All clips are under the Mixkit Stock Video Free License (https://mixkit.co/license/#videoFree):
 free for commercial use, no attribution required.
